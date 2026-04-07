@@ -2,26 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1a1a1a">
 <title>Pixel Buddy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
   --bg: #1a1a1a;
-  --bg2: #242424;
+  --bg2: #222;
   --bg3: #2e2e2e;
   --fg: #e0e0e0;
-  --fg2: #999;
-  --accent: #ff6600;
-  --accent2: #ff6600;
+  --fg2: #888;
+  --accent: #FE5000;
+  --accent2: #FE5000;
   --black: #111;
   --white: #f5f5f0;
   --danger: #ff4444;
-  --grid-line: rgba(255,255,255,0.08);
-  --radius: 6px;
+  --radius: 8px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
 }
 
 html, body {
@@ -31,9 +35,12 @@ html, body {
   font-size: 14px;
   height: 100%;
   overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
-/* ---- LAYOUT ---- */
 .app {
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -45,128 +52,61 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--bg3);
+  padding: 8px 12px;
   background: var(--bg2);
+  border-bottom: 1px solid var(--bg3);
+  z-index: 10;
 }
 
 header h1 {
-  font-family: 'Pixelify Sans', cursive;
-  font-size: 26px;
+  font-family: 'Silkscreen', cursive;
+  font-size: 18px;
   color: var(--accent);
   letter-spacing: 2px;
 }
 
-header .display-badge {
-  font-size: 11px;
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.display-badge {
+  font-size: 10px;
   color: var(--fg2);
   background: var(--bg);
-  padding: 3px 8px;
+  padding: 3px 7px;
   border-radius: 3px;
 }
 
-.main {
-  display: flex;
-  overflow: hidden;
-}
-
-/* ---- SIDEBAR ---- */
-.sidebar {
-  width: 220px;
-  min-width: 220px;
-  background: var(--bg2);
-  border-right: 1px solid var(--bg3);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.sidebar-header {
-  padding: 12px;
-  border-bottom: 1px solid var(--bg3);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.sidebar-header h2 {
-  font-family: 'Silkscreen', cursive;
-  font-size: 12px;
-  color: var(--fg2);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.icon-list {
-  flex: 1;
-  overflow-y: auto;
-  padding: 6px;
-}
-
-.icon-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
+.gallery-toggle {
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius);
-  cursor: pointer;
-  transition: background 0.15s;
-  margin-bottom: 2px;
-}
-
-.icon-item:hover { background: var(--bg3); }
-.icon-item.active { background: var(--bg3); outline: 1px solid var(--accent); }
-
-.icon-item canvas {
   border: 1px solid var(--bg3);
-  image-rendering: pixelated;
-  background: var(--white);
-}
-
-.icon-item .meta {
-  flex: 1;
-  min-width: 0;
-}
-
-.icon-item .meta .name {
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.icon-item .meta .size {
-  font-size: 10px;
-  color: var(--fg2);
-}
-
-.icon-item .delete-btn {
-  opacity: 0;
-  background: none;
-  border: none;
-  color: var(--danger);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  font-size: 14px;
-  padding: 4px;
-  transition: opacity 0.15s;
+  -webkit-tap-highlight-color: transparent;
 }
+.gallery-toggle:active { background: var(--bg3); }
 
-.icon-item:hover .delete-btn { opacity: 1; }
-
-/* ---- CANVAS AREA ---- */
 .canvas-area {
-  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  overflow: auto;
-  padding: 16px;
+  gap: 8px;
+  overflow: hidden;
+  padding: 12px;
   background:
     radial-gradient(circle at 50% 50%, rgba(200,255,0,0.03) 0%, transparent 70%),
     var(--bg);
+  touch-action: none;
 }
 
 #pixelCanvas {
@@ -175,6 +115,7 @@ header .display-badge {
   border: 2px solid var(--bg3);
   background: var(--white);
   touch-action: none;
+  border-radius: 2px;
 }
 
 .canvas-label {
@@ -184,46 +125,51 @@ header .display-badge {
   letter-spacing: 1px;
 }
 
-/* ---- TOOLBAR ---- */
 .toolbar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 16px;
   background: var(--bg2);
   border-top: 1px solid var(--bg3);
-  flex-wrap: wrap;
+  padding: 8px 8px calc(8px + var(--safe-b));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 10;
 }
 
-.toolbar .group {
+.toolbar-row {
   display: flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: nowrap;
 }
 
 .toolbar .sep {
   width: 1px;
-  height: 24px;
+  height: 28px;
   background: var(--bg3);
-  margin: 0 6px;
+  flex-shrink: 0;
 }
 
 .btn {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 12px;
   font-weight: 500;
-  padding: 6px 12px;
+  padding: 10px 12px;
   border: 1px solid var(--bg3);
   border-radius: var(--radius);
   background: var(--bg);
   color: var(--fg);
   cursor: pointer;
-  transition: all 0.15s;
   white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.1s;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.btn:hover { border-color: var(--fg2); background: var(--bg3); }
-.btn:active { transform: scale(0.97); }
+.btn:active { background: var(--bg3); }
 .btn.active { border-color: var(--accent); color: var(--accent); }
 
 .btn.primary {
@@ -231,41 +177,160 @@ header .display-badge {
   color: var(--black);
   border-color: var(--accent);
   font-weight: 600;
+  flex: 1;
 }
 
-.btn.primary:hover { background: var(--accent2); }
+.btn.primary:active { background: var(--accent2); }
 
-.btn.small { padding: 4px 8px; font-size: 11px; }
+.btn.icon-btn {
+  padding: 10px;
+  font-size: 16px;
+  min-width: 40px;
+}
 
 .tool-color {
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius);
   border: 2px solid var(--bg3);
   cursor: pointer;
-  transition: border-color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
 }
 
-.tool-color:hover { border-color: var(--fg2); }
 .tool-color.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
-
 .tool-color.black { background: var(--black); }
 .tool-color.white { background: var(--white); }
 
-select {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 12px;
-  background: var(--bg);
-  color: var(--fg);
-  border: 1px solid var(--bg3);
-  border-radius: var(--radius);
-  padding: 5px 8px;
-  cursor: pointer;
+.drawer-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 50;
+}
+.drawer-backdrop.open { display: block; }
+
+.drawer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-height: 70vh;
+  background: var(--bg2);
+  border-radius: 16px 16px 0 0;
+  z-index: 60;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--safe-b);
 }
 
-select:hover { border-color: var(--fg2); }
+.drawer.open { transform: translateY(0); }
 
-/* ---- NEW ICON MODAL ---- */
+.drawer-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  cursor: grab;
+}
+
+.drawer-handle::before {
+  content: '';
+  width: 36px;
+  height: 4px;
+  background: var(--bg3);
+  border-radius: 2px;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px 12px;
+  border-bottom: 1px solid var(--bg3);
+}
+
+.drawer-header h2 {
+  font-family: 'Silkscreen', cursive;
+  font-size: 13px;
+  color: var(--fg2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.icon-list {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px;
+}
+
+.icon-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.1s;
+  margin-bottom: 2px;
+}
+
+.icon-item:active { background: var(--bg3); }
+.icon-item.active { background: var(--bg3); outline: 1px solid var(--accent); }
+
+.icon-item canvas {
+  border: 1px solid var(--bg3);
+  image-rendering: pixelated;
+  background: var(--white);
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.icon-item .meta { flex: 1; min-width: 0; }
+
+.icon-item .meta .name {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icon-item .meta .size {
+  font-size: 11px;
+  color: var(--fg2);
+  margin-top: 2px;
+}
+
+.icon-item .delete-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.icon-item .delete-btn:active { background: rgba(255,68,68,0.15); }
+
+.empty-gallery {
+  text-align: center;
+  color: var(--fg2);
+  padding: 32px 16px;
+  font-size: 13px;
+}
+
 .modal-backdrop {
   display: none;
   position: fixed;
@@ -274,6 +339,7 @@ select:hover { border-color: var(--fg2); }
   z-index: 100;
   align-items: center;
   justify-content: center;
+  padding: 24px;
 }
 
 .modal-backdrop.open { display: flex; }
@@ -281,9 +347,10 @@ select:hover { border-color: var(--fg2); }
 .modal {
   background: var(--bg2);
   border: 1px solid var(--bg3);
-  border-radius: 10px;
+  border-radius: 14px;
   padding: 24px;
-  width: 300px;
+  width: 100%;
+  max-width: 320px;
 }
 
 .modal h3 {
@@ -297,35 +364,32 @@ select:hover { border-color: var(--fg2); }
   display: block;
   font-size: 12px;
   color: var(--fg2);
-  margin-bottom: 4px;
-  margin-top: 12px;
+  margin-bottom: 6px;
+  margin-top: 14px;
 }
 
 .modal input, .modal select {
   width: 100%;
-}
-
-.modal input {
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 13px;
+  font-size: 16px;
   background: var(--bg);
   color: var(--fg);
   border: 1px solid var(--bg3);
   border-radius: var(--radius);
-  padding: 6px 10px;
+  padding: 10px 12px;
 }
 
 .modal .actions {
   display: flex;
   gap: 8px;
   margin-top: 20px;
-  justify-content: flex-end;
 }
 
-/* ---- TOAST ---- */
+.modal .actions .btn { flex: 1; }
+
 .toast {
   position: fixed;
-  bottom: 60px;
+  bottom: calc(120px + var(--safe-b));
   left: 50%;
   transform: translateX(-50%) translateY(20px);
   background: var(--accent);
@@ -342,11 +406,12 @@ select:hover { border-color: var(--fg2); }
 
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-/* ---- RESPONSIVE ---- */
-@media (max-width: 640px) {
-  .sidebar { display: none; }
-  .toolbar { padding: 8px 10px; }
-  .btn { padding: 5px 8px; font-size: 11px; }
+@media (min-width: 768px) {
+  .toolbar-row { justify-content: center; }
+  .btn { padding: 8px 14px; min-height: 36px; }
+  .btn.primary { flex: 0; min-width: 120px; }
+  .tool-color { width: 30px; height: 30px; }
+  .drawer { max-width: 400px; left: auto; right: 16px; border-radius: 16px 16px 0 0; }
 }
 </style>
 </head>
@@ -354,60 +419,55 @@ select:hover { border-color: var(--fg2); }
 
 <div class="app">
   <header>
-    <h1>PIXEL BUDDY</h1>
-    <span class="display-badge" id="displayBadge">loading…</span>
+    <h1>Pixel Buddy</h1>
+    <div class="header-right">
+      <span class="display-badge" id="displayBadge">…</span>
+      <button class="gallery-toggle" onclick="toggleDrawer()" aria-label="Gallery">☰</button>
+    </div>
   </header>
 
-  <div class="main">
-    <aside class="sidebar">
-      <div class="sidebar-header">
-        <h2>Gallery</h2>
-        <button class="btn small" onclick="openNewModal()">+ New</button>
-      </div>
-      <div class="icon-list" id="iconList"></div>
-    </aside>
-
-    <div class="canvas-area">
-      <div class="canvas-label" id="canvasLabel">16 × 16</div>
-      <canvas id="pixelCanvas" width="400" height="400"></canvas>
-    </div>
+  <div class="canvas-area" id="canvasArea">
+    <div class="canvas-label" id="canvasLabel">16 × 16</div>
+    <canvas id="pixelCanvas"></canvas>
   </div>
 
   <div class="toolbar">
-    <div class="group">
+    <div class="toolbar-row">
       <div class="tool-color black active" id="colorBlack" onclick="setColor(1)"></div>
       <div class="tool-color white" id="colorWhite" onclick="setColor(0)"></div>
-    </div>
-    <div class="sep"></div>
-    <div class="group">
+      <div class="sep"></div>
       <button class="btn active" id="toolDraw" onclick="setTool('draw')">Draw</button>
       <button class="btn" id="toolFill" onclick="setTool('fill')">Fill</button>
+      <div class="sep"></div>
+      <button class="btn icon-btn" onclick="undoAction()" aria-label="Undo">↩</button>
+      <button class="btn icon-btn" onclick="clearCanvas()" aria-label="Clear">✕</button>
     </div>
-    <div class="sep"></div>
-    <div class="group">
-      <button class="btn" onclick="clearCanvas()">Clear</button>
-      <button class="btn" onclick="undoAction()">Undo</button>
-    </div>
-    <div class="sep"></div>
-    <div class="group">
-      <button class="btn" onclick="flipH()">↔ Flip</button>
-      <button class="btn" onclick="flipV()">↕ Flip</button>
-      <button class="btn" onclick="invert()">Invert</button>
-    </div>
-    <div class="sep"></div>
-    <div class="group">
+    <div class="toolbar-row">
+      <button class="btn" onclick="flipH()">↔Flip</button>
+      <button class="btn" onclick="flipV()">↕Flip</button>
+      <button class="btn" onclick="invert()">Inv</button>
+      <div class="sep"></div>
       <button class="btn" onclick="saveIcon()">Save</button>
       <button class="btn primary" onclick="pushToDisplay()">⚡ Push</button>
     </div>
   </div>
 </div>
 
-<!-- New Icon Modal -->
-<div class="modal-backdrop" id="newModal">
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-handle"></div>
+  <div class="drawer-header">
+    <h2>Gallery</h2>
+    <button class="btn" style="padding:6px 10px;min-height:auto;" onclick="openNewModal()">+ New</button>
+  </div>
+  <div class="icon-list" id="iconList"></div>
+</div>
+
+<div class="modal-backdrop" id="newModal" onclick="if(event.target===this)closeNewModal()">
   <div class="modal">
     <h3>New Icon</h3>
     <label>Name</label>
-    <input id="newName" value="untitled" maxlength="32">
+    <input id="newName" value="untitled" maxlength="32" autocomplete="off" autocorrect="off" spellcheck="false">
     <label>Grid Size</label>
     <select id="newSize">
       <option value="8">8 × 8</option>
@@ -426,13 +486,10 @@ select:hover { border-color: var(--fg2); }
 <div class="toast" id="toast"></div>
 
 <script>
-// =========================================================================
-// STATE
-// =========================================================================
 let grid = { width: 16, height: 16, pixels: [] };
 let currentId = null;
 let currentName = "untitled";
-let currentColor = 1;   // 1=black, 0=white
+let currentColor = 1;
 let currentTool = "draw";
 let undoStack = [];
 const MAX_UNDO = 40;
@@ -440,27 +497,13 @@ const MAX_UNDO = 40;
 const canvas = document.getElementById("pixelCanvas");
 const ctx = canvas.getContext("2d");
 
-// =========================================================================
-// INIT
-// =========================================================================
 function init() {
   resetGrid(16, 16);
   render();
   loadGallery();
   fetchDisplayInfo();
+  setupCanvas();
 
-  // Canvas events (pointer for mouse+touch)
-  let drawing = false;
-  canvas.addEventListener("pointerdown", e => {
-    drawing = true;
-    pushUndo();
-    paint(e);
-  });
-  canvas.addEventListener("pointermove", e => { if (drawing) paint(e); });
-  canvas.addEventListener("pointerup", () => drawing = false);
-  canvas.addEventListener("pointerleave", () => drawing = false);
-
-  // Keyboard shortcuts
   document.addEventListener("keydown", e => {
     if (e.target.tagName === "INPUT") return;
     if (e.key === "z" && (e.ctrlKey || e.metaKey)) { undoAction(); e.preventDefault(); }
@@ -470,11 +513,78 @@ function init() {
     if (e.key === "f") setTool("fill");
     if (e.key === "s" && (e.ctrlKey || e.metaKey)) { saveIcon(); e.preventDefault(); }
   });
+
+  document.addEventListener("touchmove", e => {
+    if (!e.target.closest(".icon-list")) e.preventDefault();
+  }, { passive: false });
 }
 
-// =========================================================================
-// GRID
-// =========================================================================
+function setupCanvas() {
+  let drawing = false;
+  let lastCell = null;
+
+  function getCellFromEvent(e) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const cellSize = canvas.width / grid.width;
+    let clientX, clientY;
+    if (e.touches) {
+      clientX = e.touches[0].clientX;
+      clientY = e.touches[0].clientY;
+    } else {
+      clientX = e.clientX;
+      clientY = e.clientY;
+    }
+    const x = Math.floor((clientX - rect.left) * scaleX / cellSize);
+    const y = Math.floor((clientY - rect.top) * scaleY / cellSize);
+    if (x < 0 || x >= grid.width || y < 0 || y >= grid.height) return null;
+    return { x, y };
+  }
+
+  function startDraw(e) {
+    e.preventDefault();
+    drawing = true;
+    lastCell = null;
+    pushUndo();
+    paintAt(e);
+  }
+
+  function moveDraw(e) {
+    e.preventDefault();
+    if (!drawing) return;
+    paintAt(e);
+  }
+
+  function endDraw() {
+    drawing = false;
+    lastCell = null;
+  }
+
+  function paintAt(e) {
+    const cell = getCellFromEvent(e);
+    if (!cell) return;
+    if (lastCell && lastCell.x === cell.x && lastCell.y === cell.y) return;
+    lastCell = cell;
+    if (currentTool === "fill") {
+      floodFill(cell.x, cell.y, currentColor);
+    } else {
+      grid.pixels[cell.y * grid.width + cell.x] = currentColor;
+    }
+    render();
+  }
+
+  canvas.addEventListener("pointerdown", startDraw);
+  canvas.addEventListener("pointermove", moveDraw);
+  canvas.addEventListener("pointerup", endDraw);
+  canvas.addEventListener("pointerleave", endDraw);
+  canvas.addEventListener("pointercancel", endDraw);
+  canvas.addEventListener("touchstart", startDraw, { passive: false });
+  canvas.addEventListener("touchmove", moveDraw, { passive: false });
+  canvas.addEventListener("touchend", endDraw);
+  canvas.addEventListener("touchcancel", endDraw);
+}
+
 function resetGrid(w, h) {
   grid.width = w;
   grid.height = h;
@@ -484,28 +594,22 @@ function resetGrid(w, h) {
 }
 
 function updateLabel() {
-  document.getElementById("canvasLabel").textContent = `${grid.width} × ${grid.height}`;
+  document.getElementById("canvasLabel").textContent = grid.width + " × " + grid.height;
 }
 
-// =========================================================================
-// RENDER
-// =========================================================================
 function render() {
-  const size = Math.min(
-    (window.innerWidth - 260) * 0.85,
-    (window.innerHeight - 140) * 0.85,
-    480
-  );
-  const cellSize = Math.floor(size / Math.max(grid.width, grid.height));
+  const area = document.getElementById("canvasArea");
+  const areaW = area.clientWidth - 24;
+  const areaH = area.clientHeight - 40;
+  const maxDim = Math.max(grid.width, grid.height);
+  const cellSize = Math.max(2, Math.floor(Math.min(areaW, areaH) / maxDim));
   const cw = cellSize * grid.width;
   const ch = cellSize * grid.height;
-
   canvas.width = cw;
   canvas.height = ch;
   canvas.style.width = cw + "px";
   canvas.style.height = ch + "px";
 
-  // Draw pixels
   for (let y = 0; y < grid.height; y++) {
     for (let x = 0; x < grid.width; x++) {
       ctx.fillStyle = grid.pixels[y * grid.width + x] ? "#111" : "#f5f5f0";
@@ -513,39 +617,22 @@ function render() {
     }
   }
 
-  // Grid lines
-  ctx.strokeStyle = "rgba(0,0,0,0.1)";
-  ctx.lineWidth = 1;
-  for (let x = 0; x <= grid.width; x++) {
-    ctx.beginPath();
-    ctx.moveTo(x * cellSize + 0.5, 0);
-    ctx.lineTo(x * cellSize + 0.5, ch);
-    ctx.stroke();
+  if (cellSize >= 4) {
+    ctx.strokeStyle = "rgba(0,0,0,0.12)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= grid.width; x++) {
+      ctx.beginPath();
+      ctx.moveTo(x * cellSize + 0.5, 0);
+      ctx.lineTo(x * cellSize + 0.5, ch);
+      ctx.stroke();
+    }
+    for (let y = 0; y <= grid.height; y++) {
+      ctx.beginPath();
+      ctx.moveTo(0, y * cellSize + 0.5);
+      ctx.lineTo(cw, y * cellSize + 0.5);
+      ctx.stroke();
+    }
   }
-  for (let y = 0; y <= grid.height; y++) {
-    ctx.beginPath();
-    ctx.moveTo(0, y * cellSize + 0.5);
-    ctx.lineTo(cw, y * cellSize + 0.5);
-    ctx.stroke();
-  }
-}
-
-// =========================================================================
-// PAINT
-// =========================================================================
-function paint(e) {
-  const rect = canvas.getBoundingClientRect();
-  const cellSize = canvas.width / grid.width;
-  const x = Math.floor((e.clientX - rect.left) / cellSize);
-  const y = Math.floor((e.clientY - rect.top) / cellSize);
-  if (x < 0 || x >= grid.width || y < 0 || y >= grid.height) return;
-
-  if (currentTool === "fill") {
-    floodFill(x, y, currentColor);
-  } else {
-    grid.pixels[y * grid.width + x] = currentColor;
-  }
-  render();
 }
 
 function floodFill(sx, sy, fillColor) {
@@ -562,9 +649,6 @@ function floodFill(sx, sy, fillColor) {
   }
 }
 
-// =========================================================================
-// TOOLS
-// =========================================================================
 function setColor(c) {
   currentColor = c;
   document.getElementById("colorBlack").classList.toggle("active", c === 1);
@@ -618,17 +702,21 @@ function invert() {
   render();
 }
 
-// =========================================================================
-// API CALLS
-// =========================================================================
+function toggleDrawer() {
+  const d = document.getElementById("drawer");
+  const b = document.getElementById("drawerBackdrop");
+  const open = d.classList.toggle("open");
+  b.classList.toggle("open", open);
+  if (open) loadGallery();
+}
+
+function closeDrawer() {
+  document.getElementById("drawer").classList.remove("open");
+  document.getElementById("drawerBackdrop").classList.remove("open");
+}
+
 async function saveIcon() {
-  const body = {
-    id: currentId,
-    name: currentName,
-    width: grid.width,
-    height: grid.height,
-    pixels: Array.from(grid.pixels),
-  };
+  const body = { id: currentId, name: currentName, width: grid.width, height: grid.height, pixels: Array.from(grid.pixels) };
   const res = await fetch("/api/icons", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(body) });
   const data = await res.json();
   currentId = data.id;
@@ -647,30 +735,25 @@ async function loadGallery() {
   const res = await fetch("/api/icons");
   const icons = await res.json();
   const list = document.getElementById("iconList");
+  if (!icons.length) {
+    list.innerHTML = '<div class="empty-gallery">No saved icons yet.<br>Draw something and hit Save!</div>';
+    return;
+  }
   list.innerHTML = "";
   icons.forEach(icon => {
     const item = document.createElement("div");
     item.className = "icon-item" + (icon.id === currentId ? " active" : "");
-    item.innerHTML = `
-      <canvas width="32" height="32" style="width:32px;height:32px"></canvas>
-      <div class="meta">
-        <div class="name">${esc(icon.name)}</div>
-        <div class="size">${icon.width}×${icon.height}</div>
-      </div>
-      <button class="delete-btn" onclick="event.stopPropagation(); deleteIcon('${icon.id}')">✕</button>
-    `;
-    item.addEventListener("click", () => loadIcon(icon.id));
-
-    // Draw thumbnail
-    const tc = item.querySelector("canvas");
-    drawThumb(tc, icon);
-
+    item.innerHTML = '<canvas width="36" height="36" style="width:36px;height:36px"></canvas>' +
+      '<div class="meta"><div class="name">' + esc(icon.name) + '</div><div class="size">' + icon.width + '×' + icon.height + '</div></div>' +
+      '<button class="delete-btn" onclick="event.stopPropagation(); deleteIcon(\'' + icon.id + '\')" aria-label="Delete">✕</button>';
+    item.addEventListener("click", function() { loadIcon(icon.id); closeDrawer(); });
+    drawThumb(item.querySelector("canvas"), icon);
     list.appendChild(item);
   });
 }
 
 async function loadIcon(id) {
-  const res = await fetch(`/api/icons/${id}`);
+  const res = await fetch("/api/icons/" + id);
   const icon = await res.json();
   currentId = icon.id;
   currentName = icon.name;
@@ -680,28 +763,26 @@ async function loadIcon(id) {
   undoStack = [];
   updateLabel();
   render();
-  loadGallery();
 }
 
 async function deleteIcon(id) {
   if (!confirm("Delete this icon?")) return;
-  await fetch(`/api/icons/${id}`, { method: "DELETE" });
+  await fetch("/api/icons/" + id, { method: "DELETE" });
   if (id === currentId) { currentId = null; resetGrid(grid.width, grid.height); render(); }
   loadGallery();
 }
 
-function drawThumb(canvas, icon) {
-  // We need full pixel data — fetch it async
-  fetch(`/api/icons/${icon.id}`).then(r => r.json()).then(full => {
-    const ctx = canvas.getContext("2d");
-    const s = 32 / Math.max(full.width, full.height);
-    ctx.fillStyle = "#f5f5f0";
-    ctx.fillRect(0, 0, 32, 32);
-    for (let y = 0; y < full.height; y++) {
-      for (let x = 0; x < full.width; x++) {
+function drawThumb(c, icon) {
+  fetch("/api/icons/" + icon.id).then(function(r) { return r.json(); }).then(function(full) {
+    var x2d = c.getContext("2d");
+    var s = 36 / Math.max(full.width, full.height);
+    x2d.fillStyle = "#f5f5f0";
+    x2d.fillRect(0, 0, 36, 36);
+    for (var y = 0; y < full.height; y++) {
+      for (var x = 0; x < full.width; x++) {
         if (full.pixels[y * full.width + x]) {
-          ctx.fillStyle = "#111";
-          ctx.fillRect(x * s, y * s, Math.ceil(s), Math.ceil(s));
+          x2d.fillStyle = "#111";
+          x2d.fillRect(x * s, y * s, Math.ceil(s), Math.ceil(s));
         }
       }
     }
@@ -713,16 +794,13 @@ async function fetchDisplayInfo() {
     const res = await fetch("/api/display/info");
     const info = await res.json();
     const badge = document.getElementById("displayBadge");
-    badge.textContent = info.simulated ? "SIM mode" : `${info.width}×${info.height} EPD`;
+    badge.textContent = info.simulated ? "SIM" : info.width + "×" + info.height;
     badge.style.color = info.simulated ? "#ff9900" : "var(--accent)";
   } catch(e) {
     document.getElementById("displayBadge").textContent = "offline";
   }
 }
 
-// =========================================================================
-// MODAL
-// =========================================================================
 function openNewModal() { document.getElementById("newModal").classList.add("open"); }
 function closeNewModal() { document.getElementById("newModal").classList.remove("open"); }
 
@@ -734,16 +812,14 @@ function createNew() {
   resetGrid(size, size);
   render();
   closeNewModal();
+  closeDrawer();
 }
 
-// =========================================================================
-// UTILS
-// =========================================================================
 function toast(msg) {
   const t = document.getElementById("toast");
   t.textContent = msg;
   t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 1800);
+  setTimeout(function() { t.classList.remove("show"); }, 1800);
 }
 
 function esc(s) {
@@ -753,6 +829,7 @@ function esc(s) {
 }
 
 window.addEventListener("resize", render);
+window.addEventListener("orientationchange", function() { setTimeout(render, 100); });
 init();
 </script>
 </body>
