@@ -1,4 +1,4 @@
-# PixelInk
+# Pixel Buddy
 
 **A portable pixel art studio for Raspberry Pi Zero 2 W + E-Ink display.**
 
